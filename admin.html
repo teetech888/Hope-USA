@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin · Hope Foundation</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+
+  <!-- ===== Sign in ===== -->
+  <main class="login" id="login-view">
+    <form class="login-card" id="login-form">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 28s-11-6.6-11-15A6 6 0 0 1 16 9.4 6 6 0 0 1 27 13c0 8.4-11 15-11 15Z"/></svg></span>
+        Hope Foundation
+      </a>
+      <h1>Admin <em>sign in</em></h1>
+      <label class="field">
+        <span class="label">Password</span>
+        <input type="password" id="password" class="input" autocomplete="current-password" required autofocus>
+      </label>
+      <p class="error" id="login-error" role="alert"></p>
+      <button class="btn btn-dark btn-block btn-lg" type="submit" id="login-btn">Sign in</button>
+      <p class="login-note" id="login-note"></p>
+    </form>
+  </main>
+
+  <!-- ===== Dashboard ===== -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a href="index.html" class="brand" target="_blank">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 28s-11-6.6-11-15A6 6 0 0 1 16 9.4 6 6 0 0 1 27 13c0 8.4-11 15-11 15Z"/></svg></span>
+          Hope Foundation <span class="tag">Admin</span>
+        </a>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost-dark btn-sm" id="refresh-btn">Refresh</button>
+          <button class="btn btn-ghost-dark btn-sm" id="logout-btn">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap dash">
+      <div class="dash-head">
+        <div>
+          <h1>Overview</h1>
+          <p class="muted" id="updated">Loading…</p>
+        </div>
+        <div class="status" id="status"></div>
+      </div>
+
+      <!-- KPIs -->
+      <section class="kpis">
+        <div class="kpi kpi-dark">
+          <span>Total raised</span>
+          <strong id="k-raised">–</strong>
+          <div class="bar"><div class="bar-fill" id="k-bar"></div></div>
+          <small id="k-goal">–</small>
+        </div>
+        <div class="kpi"><span>Donors</span><strong id="k-donors">–</strong><small id="k-avg">–</small></div>
+        <div class="kpi"><span>Card · once</span><strong id="k-card">–</strong><small>Stripe</small></div>
+        <div class="kpi"><span>Monthly</span><strong id="k-monthly">–</strong><small>Stripe subscriptions</small></div>
+        <div class="kpi"><span>PayPal</span><strong id="k-paypal">–</strong><small>One-time</small></div>
+        <div class="kpi"><span>Check / cash</span><strong id="k-manual">–</strong><small>Added by admin</small></div>
+      </section>
+
+      <div class="dash-grid">
+        <!-- Donations table -->
+        <section class="panel-box table-box">
+          <div class="box-head">
+            <h2>Donations</h2>
+            <div class="table-tools">
+              <input type="search" id="search" class="input input-sm" placeholder="Search name, ref, email">
+              <select id="filter" class="input input-sm">
+                <option value="">All methods</option>
+                <option value="card">Card · once</option>
+                <option value="monthly">Monthly</option>
+                <option value="paypal">PayPal</option>
+                <option value="manual">Check / cash</option>
+              </select>
+              <button class="btn btn-dark btn-sm" id="export-btn">Export CSV</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Date</th><th>Donor</th><th>Method</th><th>Reference</th><th class="num">Amount</th><th></th></tr></thead>
+              <tbody id="rows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="side">
+          <!-- Goal -->
+          <form class="panel-box" id="goal-form">
+            <h2>Campaign goal</h2>
+            <label class="field">
+              <span class="label">Goal ($)</span>
+              <input type="number" id="goal-input" class="input" min="100" step="100" required>
+            </label>
+            <button class="btn btn-accent btn-block" type="submit">Save goal</button>
+          </form>
+
+          <!-- Add manual gift -->
+          <form class="panel-box" id="manual-form">
+            <h2>Record a check or cash gift</h2>
+            <label class="field"><span class="label">Donor name</span><input type="text" id="m-name" class="input" maxlength="40" placeholder="Anonymous"></label>
+            <label class="field"><span class="label">Amount ($)</span><input type="number" id="m-amount" class="input" min="0.01" step="0.01" required></label>
+            <label class="field"><span class="label">Note</span><input type="text" id="m-note" class="input" maxlength="120" placeholder="e.g. Check #1042, church collection"></label>
+            <button class="btn btn-dark btn-block" type="submit">Add gift</button>
+          </form>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
